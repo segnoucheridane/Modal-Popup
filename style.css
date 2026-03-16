@@ -1,0 +1,193 @@
+/* ============================================================
+   style.css — Modal
+============================================================ */
+
+:root {
+  --color-bg:      #f5f5f7;
+  --color-white:   #ffffff;
+  --color-border:  #e4e4e7;
+  --color-text:    #18181b;
+  --color-soft:    #71717a;
+  --color-info:    #0ea5e9;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger:  #dc2626;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family:     var(--font);
+  background:      var(--color-bg);
+  color:           var(--color-text);
+  min-height:      100vh;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  padding:         48px 20px;
+}
+
+h1 {
+  font-size:      12px;
+  font-weight:    600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-soft);
+  margin-bottom:  28px;
+}
+
+.demo-buttons {
+  display:         flex;
+  gap:             12px;
+  flex-wrap:       wrap;
+  justify-content: center;
+}
+
+
+/* ============================================================
+   TRIGGER BUTTONS
+============================================================ */
+.btn {
+  padding:       10px 20px;
+  font-family:   var(--font);
+  font-size:     14px;
+  font-weight:   500;
+  border-radius: 8px;
+  border:        none;
+  cursor:        pointer;
+  color:         #ffffff;
+  transition:    opacity 0.15s, transform 0.1s;
+}
+.btn:hover  { opacity: 0.88; }
+.btn:active { transform: scale(0.97); }
+
+.btn-info    { background: var(--color-info); }
+.btn-success { background: var(--color-success); }
+.btn-warning { background: var(--color-warning); }
+.btn-danger  { background: var(--color-danger); }
+
+
+/* ============================================================
+   BACKDROP
+   Hidden by default — JS adds .is-open to show it.
+============================================================ */
+.backdrop {
+  display:         none;
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index:         200;
+  align-items:     center;
+  justify-content: center;
+  padding:         20px;
+}
+.backdrop.is-open { display: flex; }
+
+
+/* ============================================================
+   MODAL BOX
+============================================================ */
+.modal {
+  background:    var(--color-white);
+  border-radius: var(--radius);
+  width:         100%;
+  max-width:     440px;
+  box-shadow:    0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow:      hidden;
+  animation:     pop-in 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Colored stripe at the top — indicates modal type */
+.modal__stripe { height: 4px; }
+.modal--info    .modal__stripe { background: var(--color-info); }
+.modal--success .modal__stripe { background: var(--color-success); }
+.modal--warning .modal__stripe { background: var(--color-warning); }
+.modal--danger  .modal__stripe { background: var(--color-danger); }
+
+
+/* ── Header ── */
+.modal__header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  padding:         20px 24px 0;
+}
+.modal__title { font-size: 17px; font-weight: 600; }
+
+/* Close button — X drawn with CSS, no icon needed */
+.modal__close {
+  width:         30px;
+  height:        30px;
+  background:    var(--color-bg);
+  border:        none;
+  border-radius: 50%;
+  cursor:        pointer;
+  position:      relative;
+  transition:    background 0.15s;
+}
+.modal__close:hover { background: var(--color-border); }
+.modal__close::before,
+.modal__close::after {
+  content:       "";
+  position:      absolute;
+  width:         12px; height: 1.5px;
+  background:    var(--color-soft);
+  top: 50%; left: 50%;
+  border-radius: 2px;
+}
+.modal__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.modal__close::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+
+/* ── Body ── */
+.modal__body {
+  padding:     16px 24px 20px;
+  font-size:   14px;
+  font-weight: 300;
+  color:       var(--color-soft);
+  line-height: 1.75;
+}
+
+
+/* ── Footer ── */
+.modal__footer {
+  display:         flex;
+  justify-content: flex-end;
+  gap:             10px;
+  padding:         0 24px 24px;
+}
+
+.modal__btn {
+  padding:       9px 20px;
+  font-family:   var(--font);
+  font-size:     14px;
+  font-weight:   500;
+  border-radius: 8px;
+  border:        none;
+  cursor:        pointer;
+  transition:    opacity 0.15s;
+}
+.modal__btn:hover { opacity: 0.85; }
+
+.modal__btn-ghost   { background: var(--color-bg); color: var(--color-soft); border: 1px solid var(--color-border); }
+.modal__btn-info    { background: var(--color-info);    color: #ffffff; }
+.modal__btn-success { background: var(--color-success); color: #ffffff; }
+.modal__btn-warning { background: var(--color-warning); color: #ffffff; }
+.modal__btn-danger  { background: var(--color-danger);  color: #ffffff; }
+
+
+/* Mobile: stack buttons */
+@media (max-width: 480px) {
+  .modal__footer { flex-direction: column-reverse; }
+  .modal__btn    { width: 100%; text-align: center; }
+}

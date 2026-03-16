@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Modal Component</h1>
+
+  <div class="demo-buttons">
+    <button class="btn btn-info"    onclick="openModal('modal-info')">Info</button>
+    <button class="btn btn-success" onclick="openModal('modal-success')">Success</button>
+    <button class="btn btn-warning" onclick="openModal('modal-warning')">Warning</button>
+    <button class="btn btn-danger"  onclick="openModal('modal-danger')">Delete</button>
+  </div>
+
+
+  <!-- Info modal -->
+  <div class="backdrop" id="modal-info" role="dialog" aria-modal="true" aria-labelledby="title-info">
+    <div class="modal modal--info">
+      <div class="modal__stripe"></div>
+      <div class="modal__header">
+        <h2 class="modal__title" id="title-info">Information</h2>
+        <button class="modal__close" onclick="closeModal('modal-info')" aria-label="Close"></button>
+      </div>
+      <p class="modal__body">This is an informational modal. Use it to share important details or announcements with the user.</p>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn-ghost" onclick="closeModal('modal-info')">Dismiss</button>
+        <button class="modal__btn modal__btn-info">Learn more</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success modal -->
+  <div class="backdrop" id="modal-success" role="dialog" aria-modal="true" aria-labelledby="title-success">
+    <div class="modal modal--success">
+      <div class="modal__stripe"></div>
+      <div class="modal__header">
+        <h2 class="modal__title" id="title-success">Changes saved</h2>
+        <button class="modal__close" onclick="closeModal('modal-success')" aria-label="Close"></button>
+      </div>
+      <p class="modal__body">Your changes have been saved successfully and will take effect immediately.</p>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn-success" onclick="closeModal('modal-success')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning modal -->
+  <div class="backdrop" id="modal-warning" role="dialog" aria-modal="true" aria-labelledby="title-warning">
+    <div class="modal modal--warning">
+      <div class="modal__stripe"></div>
+      <div class="modal__header">
+        <h2 class="modal__title" id="title-warning">Are you sure?</h2>
+        <button class="modal__close" onclick="closeModal('modal-warning')" aria-label="Close"></button>
+      </div>
+      <p class="modal__body">This will affect multiple items in your account. Please review before continuing.</p>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn-ghost"   onclick="closeModal('modal-warning')">Cancel</button>
+        <button class="modal__btn modal__btn-warning" onclick="closeModal('modal-warning')">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danger / delete confirm modal -->
+  <div class="backdrop" id="modal-danger" role="dialog" aria-modal="true" aria-labelledby="title-danger">
+    <div class="modal modal--danger">
+      <div class="modal__stripe"></div>
+      <div class="modal__header">
+        <h2 class="modal__title" id="title-danger">Delete this item?</h2>
+        <button class="modal__close" onclick="closeModal('modal-danger')" aria-label="Close"></button>
+      </div>
+      <p class="modal__body">This action is permanent and cannot be undone. All data associated with this item will be removed immediately.</p>
+      <div class="modal__footer">
+        <button class="modal__btn modal__btn-ghost"  onclick="closeModal('modal-danger')">Cancel</button>
+        <button class="modal__btn modal__btn-danger" onclick="closeModal('modal-danger')">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
